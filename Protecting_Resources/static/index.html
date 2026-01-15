@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Access Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1 style="text-align:center">Document Access Demo</h1>
+
+<div class="section">
+  <h3>Access Document</h3>
+  <input type="text" id="username" placeholder="Enter Username (userA / userB / admin)">
+  <input type="number" id="docId" placeholder="Enter Document ID">
+  <button onclick="accessDocument()">Access</button>
+  <textarea id="result" placeholder="Result will appear here"></textarea>
+</div>
+
+<script>
+async function accessDocument() {
+  const username = document.getElementById("username").value;
+  const docId = document.getElementById("docId").value;
+
+  const res = await fetch(
+    `http://localhost:8080/access?username=${username}&docid=${docId}`
+  );
+
+  const text = await res.text();
+  document.getElementById("result").value = text;
+}
+</script>
+
+</body>
+</html>
